@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hy Lạp — Nền Văn Minh Vĩnh Cửu</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Cormorant+SC:wght@300;400;600;700&family=Philosopher:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+  --marble-white: #f4f0e8;
+  --marble-cream: #e8e0cc;
+  --marble-vein: #c8bfa8;
+  --gold: #b8973c;
+  --gold-bright: #d4aa4a;
+  --gold-pale: #e8cc88;
+  --blue-aegean: #1a3a5c;
+  --blue-deep: #0d2035;
+  --blue-mid: #2a5080;
+  --terracotta: #8b3a2a;
+  --terracotta-light: #c05030;
+  --shadow: rgba(10,20,40,0.7);
+  --ink: #0a1420;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--blue-deep);
+  color: var(--marble-white);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── CUSTOM CURSOR ── */
+.cursor {
+  position: fixed;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%,-50%);
+  transition: transform 0.1s, width 0.2s, height 0.2s;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1px solid rgba(184,151,60,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%,-50%);
+  transition: transform 0.18s ease, width 0.3s, height 0.3s;
+}
+
+/* ── GREEK PATTERN BORDER ── */
+.meander {
+  width: 100%;
+  height: 24px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='24'%3E%3Cpath d='M0,12 L8,12 L8,4 L16,4 L16,12 L24,12 L24,20 L32,20 L32,12 L40,12' stroke='%23b8973c' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+  opacity: 0.7;
+}
+
+/* ── STARS / PARTICLES ── */
+#starfield {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--marble-white);
+  animation: twinkle ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%,100% { opacity:0.1; transform:scale(1); }
+  50% { opacity:0.8; transform:scale(1.4); }
+}
+
+/* ── COLUMN SVG BG ── */
+.col-bg {
+  position: absolute;
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+/* ══════════════════════════════
+   INTRO
+══════════════════════════════ */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  overflow: hidden;
+}
+
+.intro-overlay-left,
+.intro-overlay-right {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 50%;
+  background: var(--ink);
+  z-index: 2;
+  transition: transform 1.2s cubic-bezier(0.76,0,0.24,1) 4.8s;
+}
+.intro-overlay-left  { left:0; }
+.intro-overlay-right { right:0; }
+.intro-open .intro-overlay-left  { transform: translateX(-100%); }
+.intro-open .intro-overlay-right { transform: translateX(100%); }
+
+.intro-inner {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+  text-align: center;
+  padding: 2rem;
+}
+
+.intro-owl {
+  font-size: 3.5rem;
+  animation: owlFly 0.8s ease 0.3s both;
+  filter: drop-shadow(0 0 20px rgba(184,151,60,0.6));
+}
+@keyframes owlFly {
+  from { transform: translateY(-40px) scale(0); opacity:0; }
+  to   { transform: translateY(0) scale(1); opacity:1; }
+}
+
+.intro-greek {
+  font-family: 'Cormorant SC', serif;
+  font-size: clamp(0.7rem,2vw,1rem);
+  letter-spacing: 0.7em;
+  color: var(--gold);
+  text-transform: uppercase;
+  animation: fadeUp 0.8s ease 0.9s both;
+}
+
+.intro-title {
+  font-family: 'Cormorant SC', serif;
+  font-size: clamp(3rem,10vw,7rem);
+  font-weight: 700;
+  color: var(--marble-white);
+  line-height: 0.95;
+  text-shadow: 0 0 60px rgba(184,151,60,0.3);
+  animation: fadeUp 1s ease 1.4s both;
+}
+
+.intro-sub {
+  font-family: 'Philosopher', serif;
+  font-style: italic;
+  font-size: clamp(1rem,3vw,1.5rem);
+  color: var(--marble-vein);
+  animation: fadeUp 0.9s ease 2s both;
+}
+
+.intro-line {
+  display: flex; align-items:center; gap:1rem;
+  animation: fadeUp 0.8s ease 2.5s both;
+}
+.intro-line-bar {
+  width: 80px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.intro-line-bar:last-child {
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+.intro-line-symbol { color: var(--gold); font-size:1.2rem; }
+
+.intro-quote {
+  font-style: italic;
+  font-size: clamp(0.9rem,2vw,1.2rem);
+  color: var(--marble-cream);
+  opacity: 0.7;
+  max-width: 500px;
+  line-height: 1.8;
+  animation: fadeUp 0.8s ease 3s both;
+}
+
+.intro-skip {
+  position: absolute;
+  bottom: 2rem;
+  font-family: 'Cormorant SC', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  opacity: 0.5;
+  cursor: pointer;
+  z-index: 3;
+  border: 1px solid rgba(184,151,60,0.3);
+  padding: 0.4rem 1.2rem;
+  transition: opacity 0.3s;
+  animation: fadeUp 0.8s ease 3.5s both;
+}
+.intro-skip:hover { opacity: 1; }
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(24px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ══════════════════════════════
+   MAIN
+══════════════════════════════ */
+main {
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+main.revealed { opacity:1; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6rem 2rem 4rem;
+  position: relative;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 30%, rgba(26,58,92,0.8) 0%, transparent 70%),
+    linear-gradient(180deg, var(--blue-deep) 0%, #0f2840 50%, var(--blue-deep) 100%);
+  overflow: hidden;
+}
+
+/* Parthenon silhouette */
+.parthenon {
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: min(900px, 95vw);
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-family: 'Cormorant SC', serif;
+  font-size: clamp(0.65rem,1.5vw,0.85rem);
+  letter-spacing: 0.7em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  animation: fadeUp 1s ease 6.5s both;
+}
+
+.hero-title {
+  font-family: 'Cormorant SC', serif;
+  font-size: clamp(3rem,9vw,8rem);
+  font-weight: 700;
+  line-height: 0.9;
+  color: var(--marble-white);
+  text-shadow: 0 0 80px rgba(184,151,60,0.2);
+  animation: fadeUp 1s ease 6.7s both;
+}
+
+.hero-title em {
+  color: var(--gold-bright);
+  font-style: normal;
+  display: block;
+  font-size: 0.65em;
+  letter-spacing: 0.2em;
+  text-shadow: 0 0 40px rgba(212,170,74,0.5);
+}
+
+.hero-divider {
+  display: flex; align-items:center; gap:1.5rem;
+  margin: 2.5rem 0;
+  animation: fadeUp 1s ease 7s both;
+}
+.h-bar { width:120px; height:1px; background:linear-gradient(90deg,transparent,var(--gold)); }
+.h-bar.r { background:linear-gradient(90deg,var(--gold),transparent); }
+.h-omega { font-family:'Philosopher',serif; font-size:1.8rem; color:var(--gold); }
+
+.hero-desc {
+  font-size: clamp(1.05rem,2.5vw,1.4rem);
+  font-style: italic;
+  color: var(--marble-cream);
+  opacity: 0.8;
+  max-width: 680px;
+  line-height: 1.9;
+  animation: fadeUp 1s ease 7.2s both;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 3rem;
+  margin-top: 4rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: fadeUp 1s ease 7.5s both;
+}
+
+.stat {
+  text-align: center;
+  border: 1px solid rgba(184,151,60,0.2);
+  padding: 1.2rem 2rem;
+  background: rgba(184,151,60,0.05);
+  position: relative;
+  overflow: hidden;
+}
+.stat::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background: linear-gradient(135deg, rgba(184,151,60,0.08), transparent);
+}
+.stat-num {
+  font-family: 'Cormorant SC', serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  display: block;
+}
+.stat-label {
+  font-family: 'Cormorant SC', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--marble-vein);
+  text-transform: uppercase;
+  margin-top: 0.3rem;
+  display: block;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  animation: fadeUp 1s ease 8s both;
+}
+.scroll-indicator span {
+  font-family: 'Cormorant SC', serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.5em;
+  color: var(--gold);
+  opacity: 0.6;
+}
+.scroll-mouse {
+  width: 22px; height: 36px;
+  border: 1px solid rgba(184,151,60,0.4);
+  border-radius: 11px;
+  position: relative;
+}
+.scroll-mouse::after {
+  content:'';
+  position: absolute;
+  top:7px; left:50%;
+  transform: translateX(-50%);
+  width: 4px; height: 7px;
+  background: var(--gold-bright);
+  border-radius: 2px;
+  animation: scrollPulse 1.6s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%,100% { top:7px; opacity:1; }
+  60% { top:18px; opacity:0; }
+}
+
+/* ── SECTION BASE ── */
+.section {
+  position: relative;
+  padding: 7rem 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.s-label {
+  font-family: 'Cormorant SC', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.7em;
+  color: var(--terracotta-light);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.s-title {
+  font-family: 'Cormorant SC', serif;
+  font-size: clamp(2rem,6vw,4rem);
+  font-weight: 700;
+  color: var(--marble-white);
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+.s-title span { color: var(--gold-bright); }
+
+.s-body {
+  font-size: clamp(1rem,2vw,1.2rem);
+  line-height: 1.95;
+  color: var(--marble-cream);
+  opacity: 0.85;
+}
+
+/* ── SEPARATOR ── */
+.sep {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(184,151,60,0.35), transparent);
+  margin: 0;
+}
+
+/* ── PHILOSOPHY CARDS ── */
+.phi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5px;
+  margin-top: 3.5rem;
+  border: 1px solid rgba(184,151,60,0.15);
+}
+
+.phi-card {
+  background: rgba(26,58,92,0.2);
+  border: 1px solid rgba(184,151,60,0.1);
+  padding: 2.5rem 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.4s;
+  opacity: 0;
+  transform: translateY(24px);
+}
+.phi-card.vis { opacity:1; transform:translateY(0); transition: opacity 0.7s ease, transform 0.7s ease, background 0.4s; }
+.phi-card:hover { background: rgba(26,58,92,0.5); }
+
+.phi-card::after {
+  content:'';
+  position:absolute;
+  bottom:0; left:0; right:0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--terracotta), var(--gold), var(--terracotta));
+}
+
+.phi-icon { font-size:2.5rem; margin-bottom:1rem; display:block; }
+.phi-name {
+  font-family: 'Cormorant SC', serif;
+  font-size: 1.4rem;
+  color: var(--gold-bright);
+  margin-bottom: 0.3rem;
+}
+.phi-dates {
+  font-family: 'Cormorant SC', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--marble-vein);
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+}
+.phi-desc {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--marble-cream);
+  opacity: 0.8;
+}
+.phi-quote {
+  margin-top: 1rem;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--gold-pale);
+  opacity: 0.7;
+  border-left: 2px solid rgba(184,151,60,0.4);
+  padding-left: 0.8rem;
+}
+
+/* ── GODS PANTHEON ── */
+.gods-bg {
+  background:
+    linear-gradient(180deg, var(--blue-deep), #0d2540, var(--blue-deep));
+  position: relative;
+  overflow: hidden;
+  padding: 7rem 2rem;
+}
+
+.gods-bg::before {
+  content:'ΟΛΥΜΠΟΣ';
+  position:absolute;
+  font-family:'Cormorant SC',serif;
+  font-size:clamp(6rem,18vw,18rem);
+  font-weight:700;
+  color:rgba(184,151,60,0.03);
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  white-space:nowrap;
+  pointer-events:none;
+  letter-spacing:0.2em;
+}
+
+.gods-inner { max-width:1100px; margin:0 auto; }
+
+.gods-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+.god-card {
+  text-align: center;
+  padding: 2rem 1rem;
+  border: 1px solid rgba(184,151,60,0.12);
+  background: rgba(184,151,60,0.03);
+  position: relative;
+  cursor: default;
+  transition: all 0.35s;
+  opacity: 0;
+  transform: scale(0.9);
+}
+.god-card.vis {
+  opacity:1; transform:scale(1);
+  transition: opacity 0.6s ease, transform 0.6s ease, background 0.35s, border 0.35s;
+}
+.god-card:hover {
+  background: rgba(184,151,60,0.1);
+  border-color: rgba(184,151,60,0.4);
+  transform: translateY(-4px) scale(1.02);
+}
+.god-card::before {
+  content:'';
+  position:absolute;
+  top:0; left:50%;
+  transform:translateX(-50%);
+  width:40px; height:2px;
+  background: var(--gold);
+  opacity:0;
+  transition:opacity 0.3s;
+}
+.god-card:hover::before { opacity:1; }
+
+.god-emoji { font-size:2.8rem; display:block; margin-bottom:0.8rem; }
+.god-name {
+  font-family:'Cormorant SC',serif;
+  font-size:1.1rem;
+  color:var(--gold-bright);
+  display:block;
+  margin-bottom:0.2rem;
+}
+.god-domain {
+  font-size:0.8rem;
+  color:var(--marble-vein);
+  font-style:italic;
+}
+
+/* ── QUOTE SCROLL ── */
+.quote-strip {
+  background: linear-gradient(135deg, rgba(26,58,92,0.6), rgba(13,32,53,0.8));
+  border-top: 1px solid rgba(184,151,60,0.2);
+  border-bottom: 1px solid rgba(184,151,60,0.2);
+  padding: 5rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.big-quote {
+  font-family: 'Cormorant SC', serif;
+  font-size: clamp(0.9rem,1.8vw,1.1rem);
+  letter-spacing: 0.08em;
+  color: var(--marble-cream);
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 2;
+  font-style: italic;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.big-quote.vis { opacity:0.85; transform:translateY(0); transition:all 0.9s ease; }
+.big-quote-attr {
+  font-family:'Cormorant SC',serif;
+  font-size:0.7rem;
+  letter-spacing:0.5em;
+  color:var(--gold);
+  margin-top:1.5rem;
+  display:block;
+  opacity:0;
+  transition: opacity 0.9s ease 0.3s;
+}
+.big-quote-attr.vis { opacity:0.7; }
+
+/* ── LEGACY TWO-COL ── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+@media(max-width:700px){ .two-col { grid-template-columns:1fr; gap:2rem; } }
+
+.legacy-list {
+  list-style: none;
+  margin-top: 2rem;
+}
+.legacy-list li {
+  display: flex;
+  gap: 1.2rem;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid rgba(184,151,60,0.1);
+  opacity: 0;
+  transform: translateX(-20px);
+}
+.legacy-list li.vis {
+  opacity:1; transform:translateX(0);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.legacy-icon {
+  font-size:1.6rem;
+  flex-shrink:0;
+  margin-top:0.1rem;
+}
+.legacy-text strong {
+  font-family:'Cormorant SC',serif;
+  font-size:1.05rem;
+  color:var(--gold-bright);
+  display:block;
+  margin-bottom:0.3rem;
+}
+.legacy-text span {
+  font-size:0.95rem;
+  color:var(--marble-cream);
+  opacity:0.75;
+  line-height:1.7;
+}
+
+.art-block {
+  background: rgba(184,151,60,0.04);
+  border: 1px solid rgba(184,151,60,0.15);
+  padding: 2.5rem;
+  position: relative;
+}
+.art-block::before {
+  content:'ΤΕΧΝΗ';
+  position:absolute;
+  top:-0.8rem; left:1.5rem;
+  font-family:'Cormorant SC',serif;
+  font-size:0.7rem;
+  letter-spacing:0.4em;
+  color:var(--gold);
+  background:var(--blue-deep);
+  padding:0 0.5rem;
+}
+
+/* ── OLYMPIC SECTION ── */
+.olympic-bg {
+  background: linear-gradient(180deg, var(--blue-deep), #122035);
+  padding: 7rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.olympic-rings {
+  display: flex;
+  gap: -8px;
+  justify-content: center;
+  margin-bottom: 3rem;
+  animation: ringsFloat 3s ease-in-out infinite;
+}
+@keyframes ringsFloat {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-8px); }
+}
+.ring {
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  border: 5px solid;
+  margin: 0 -8px;
+  flex-shrink:0;
+}
+
+.sport-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px,1fr));
+  gap: 1rem;
+  margin-top: 2.5rem;
+  max-width: 900px;
+  margin-left: auto; margin-right: auto;
+}
+.sport-item {
+  text-align:center;
+  padding:1.5rem 1rem;
+  border:1px solid rgba(184,151,60,0.1);
+  background:rgba(184,151,60,0.03);
+  transition: all 0.3s;
+  opacity:0; transform:translateY(16px);
+}
+.sport-item.vis { opacity:1; transform:translateY(0); transition:opacity 0.6s ease, transform 0.6s ease, background 0.3s, border 0.3s; }
+.sport-item:hover { background:rgba(184,151,60,0.08); border-color:rgba(184,151,60,0.3); }
+.sport-e { font-size:2.2rem; display:block; margin-bottom:0.4rem; }
+.sport-n { font-family:'Cormorant SC',serif; font-size:0.75rem; letter-spacing:0.2em; color:var(--marble-vein); text-transform:uppercase; }
+
+/* ── MAP SECTION ── */
+.map-section {
+  background: linear-gradient(135deg, rgba(26,58,92,0.3), rgba(13,32,53,0.5));
+  padding: 7rem 2rem;
+}
+
+.city-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+.city-card {
+  border: 1px solid rgba(184,151,60,0.15);
+  background: rgba(184,151,60,0.04);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.35s;
+  opacity:0; transform:translateY(20px);
+}
+.city-card.vis { opacity:1; transform:translateY(0); transition: opacity 0.7s ease, transform 0.7s ease, all 0.35s; }
+.city-card:hover { background:rgba(184,151,60,0.09); border-color:rgba(184,151,60,0.35); }
+.city-card::after {
+  content:'';
+  position:absolute;
+  left:0; top:0; bottom:0;
+  width:3px;
+  background: linear-gradient(180deg, var(--gold), var(--terracotta));
+}
+.city-name {
+  font-family:'Cormorant SC',serif;
+  font-size:1.4rem;
+  color:var(--gold-bright);
+  display:block;
+  margin-bottom:0.3rem;
+}
+.city-greek {
+  font-family:'Philosopher',serif;
+  font-style:italic;
+  font-size:0.9rem;
+  color:var(--marble-vein);
+  display:block;
+  margin-bottom:0.8rem;
+}
+.city-desc {
+  font-size:0.95rem;
+  line-height:1.75;
+  color:var(--marble-cream);
+  opacity:0.8;
+}
+
+/* ── ALPHABET ── */
+.alphabet-section {
+  padding: 7rem 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.greek-letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 2.5rem;
+}
+.letter-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(184,151,60,0.15);
+  background: rgba(184,151,60,0.03);
+  cursor: default;
+  transition: all 0.25s;
+  opacity:0;
+}
+.letter-chip.vis { opacity:1; transition: opacity 0.4s ease, all 0.25s; }
+.letter-chip:hover { background:rgba(184,151,60,0.12); border-color:rgba(184,151,60,0.4); transform:scale(1.08); }
+.lc-greek { font-family:'Philosopher',serif; font-size:1.8rem; color:var(--gold-bright); line-height:1; }
+.lc-name { font-family:'Cormorant SC',serif; font-size:0.55rem; letter-spacing:0.2em; color:var(--marble-vein); text-transform:uppercase; margin-top:0.3rem; }
+
+/* ── OUTRO ── */
+.outro {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8rem 2rem;
+  background:
+    radial-gradient(ellipse 70% 70% at 50% 50%, rgba(26,58,92,0.6) 0%, transparent 70%),
+    linear-gradient(180deg, var(--blue-deep), #0a1a2e);
+  position: relative;
+  overflow: hidden;
+}
+
+.outro::before {
+  content: 'ΕΛΛΑΣ';
+  position: absolute;
+  font-family: 'Cormorant SC', serif;
+  font-size: clamp(8rem,25vw,22rem);
+  font-weight: 700;
+  color: rgba(184,151,60,0.03);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+}
+
+.outro-owl {
+  font-size: 4rem;
+  margin-bottom: 2rem;
+  animation: owlGlow 3s ease-in-out infinite;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.outro-owl.vis { opacity:1; }
+@keyframes owlGlow {
+  0%,100% { filter:drop-shadow(0 0 10px rgba(184,151,60,0.4)); }
+  50%      { filter:drop-shadow(0 0 30px rgba(184,151,60,0.9)); }
+}
+
+.outro-title {
+  font-family: 'Cormorant SC', serif;
+  font-size: clamp(2rem,7vw,5.5rem);
+  font-weight: 700;
+  color: var(--marble-white);
+  text-shadow: 0 0 60px rgba(184,151,60,0.2);
+  margin-bottom: 1.5rem;
+  opacity:0; transform:translateY(30px);
+  transition: all 1s ease 0.2s;
+}
+.outro-title.vis { opacity:1; transform:translateY(0); }
+
+.outro-greek-title {
+  font-family: 'Philosopher', serif;
+  font-style: italic;
+  font-size: clamp(1rem,3vw,1.8rem);
+  color: var(--gold);
+  margin-bottom: 2.5rem;
+  opacity:0;
+  transition: opacity 1s ease 0.4s;
+}
+.outro-greek-title.vis { opacity:0.8; }
+
+.outro-divider {
+  display:flex; align-items:center; gap:1.5rem;
+  margin: 1.5rem 0 3rem;
+  opacity:0; transition: opacity 1s ease 0.5s;
+}
+.outro-divider.vis { opacity:1; }
+.od-bar { width:100px; height:1px; background:linear-gradient(90deg,transparent,var(--gold)); }
+.od-bar.r { background:linear-gradient(90deg,var(--gold),transparent); }
+
+.outro-body {
+  font-size: clamp(1rem,2.2vw,1.25rem);
+  font-style: italic;
+  color: var(--marble-cream);
+  max-width: 650px;
+  line-height: 1.95;
+  opacity:0; transform:translateY(20px);
+  transition: all 1s ease 0.6s;
+}
+.outro-body.vis { opacity:0.8; transform:translateY(0); }
+
+.outro-seal {
+  margin-top: 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity:0; transition: opacity 1s ease 1s;
+}
+.outro-seal.vis { opacity:1; }
+.seal-line { width:160px; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+.seal-text {
+  font-family:'Cormorant SC',serif;
+  font-size:0.7rem;
+  letter-spacing:0.5em;
+  color:var(--gold-pale);
+  text-transform:uppercase;
+  padding: 0.8rem 2rem;
+  border:1px solid rgba(184,151,60,0.25);
+}
+
+/* ── MEANDER borders ── */
+.meander-t, .meander-b {
+  height:20px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cpath d='M0,10 L6,10 L6,4 L14,4 L14,10 L20,10 L20,16 L28,16 L28,10 L34,10 L34,4 L40,4' stroke='%23b8973c' stroke-width='1.5' fill='none' opacity='0.4'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+  margin: 0;
+}
+
+/* ── REVEAL ── */
+.reveal {
+  opacity:0;
+  transform: translateY(28px);
+}
+.reveal.vis {
+  opacity:1;
+  transform:translateY(0);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+@media(max-width:600px) {
+  .hero-stats { gap:1rem; }
+  .stat { padding:1rem; }
+  .gods-grid { grid-template-columns: repeat(3,1fr); }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="curR"></div>
+<div id="starfield"></div>
+
+<!-- ══ INTRO ══ -->
+<div id="intro">
+  <div class="intro-overlay-left"></div>
+  <div class="intro-overlay-right"></div>
+  <div class="intro-inner">
+    <div class="intro-owl">🦉</div>
+    <div class="intro-greek">Ἑλλάς · Hellas · Hy Lạp</div>
+    <h1 class="intro-title">ΕΛΛΑΣ</h1>
+    <p class="intro-sub">Nơi Khai Sinh Nền Văn Minh Nhân Loại</p>
+    <div class="intro-line">
+      <div class="intro-line-bar"></div>
+      <span class="intro-line-symbol">⚡</span>
+      <div class="intro-line-bar" style="background:linear-gradient(90deg,var(--gold),transparent)"></div>
+    </div>
+    <p class="intro-quote">"Giáo dục là việc thắp sáng ngọn lửa,<br>chứ không phải việc đổ đầy chiếc bình."<br><small style="font-size:0.8em;color:var(--gold);letter-spacing:.2em">— SOCRATES</small></p>
+  </div>
+  <div class="intro-skip" id="skip">BẤM ĐỂ BỎ QUA &nbsp;→</div>
+</div>
+
+<!-- ══ MAIN ══ -->
+<main id="mainContent">
+
+  <!-- HERO -->
+  <section class="hero">
+    <svg class="parthenon" viewBox="0 0 900 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="50" y="250" width="800" height="20" fill="white"/>
+      <rect x="80" y="230" width="740" height="20" fill="white"/>
+      <rect x="100" y="200" width="700" height="30" fill="white"/>
+      <!-- pediment -->
+      <polygon points="100,200 450,80 800,200" fill="white"/>
+      <!-- columns -->
+      <rect x="130" y="50" width="22" height="150" fill="white" rx="3"/>
+      <rect x="200" y="50" width="22" height="150" fill="white" rx="3"/>
+      <rect x="270" y="50" width="22" height="150" fill="white" rx="3"/>
+      <rect x="340" y="50" width="22" height="150" fill="white" rx="3"/>
+      <rect x="410" y="50" width="22" height="150" fill="white" rx="3"/>
+      <rect x="480" y="50" width="22" height="150" fill="white" rx="3"/>
+      <rect x="550" y="50" width="22" height="150" fill="white" rx="3"/>
+      <rect x="620" y="50" width="22" height="150" fill="white" rx="3"/>
+      <rect x="690" y="50" width="22" height="150" fill="white" rx="3"/>
+      <rect x="748" y="50" width="22" height="150" fill="white" rx="3"/>
+    </svg>
+
+    <div class="hero-eyebrow">⚡ Nền Văn Minh Hy Lạp Cổ Đại · 3000 TCN — Nay ⚡</div>
+    <h1 class="hero-title">
+      HY LẠP
+      <em>Λόγος · Trí Tuệ · Vĩnh Cửu</em>
+    </h1>
+    <div class="hero-divider">
+      <div class="h-bar"></div>
+      <div class="h-omega">Ω</div>
+      <div class="h-bar r"></div>
+    </div>
+    <p class="hero-desc">Từ những sườn đá hoang sơ của bán đảo Balkan, người Hy Lạp cổ đại đã nhóm lên ngọn lửa triết học, dân chủ, nghệ thuật và khoa học — ánh sáng ấy vẫn đang soi rọi toàn nhân loại hơn hai nghìn năm sau.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">~3000</span><span class="stat-label">Năm TCN · Khởi Nguồn</span></div>
+      <div class="stat"><span class="stat-num">1500+</span><span class="stat-label">Năm Hoàng Kim</span></div>
+      <div class="stat"><span class="stat-num">776</span><span class="stat-label">TCN · Olympic Đầu Tiên</span></div>
+      <div class="stat"><span class="stat-num">12</span><span class="stat-label">Vị Thần Olympus</span></div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-mouse"></div>
+      <span>Cuộn Xuống · Scroll</span>
+    </div>
+  </section>
+
+  <div class="meander-t"></div>
+
+  <!-- PHILOSOPHY -->
+  <section class="section" style="max-width:1100px">
+    <span class="s-label reveal">⚖ Triết Học · Philosophy · Φιλοσοφία</span>
+    <h2 class="s-title reveal">Những <span>Bộ Óc Vĩ Đại</span><br>Nhất Lịch Sử</h2>
+    <p class="s-body reveal" style="max-width:700px">Hy Lạp là chiếc nôi của tư duy phương Tây. Từ hang động đến quảng trường Agora, những triết gia này đã đặt câu hỏi về sự tồn tại, đạo đức, chính trị và vũ trụ — và câu trả lời của họ vẫn còn vang vọng đến tận hôm nay.</p>
+    <div class="phi-grid">
+      <div class="phi-card">
+        <span class="phi-icon">🏛️</span>
+        <div class="phi-name">Socrates</div>
+        <div class="phi-dates">470 — 399 TCN</div>
+        <p class="phi-desc">Cha đẻ của triết học phương Tây. Không viết sách nào — chỉ nói chuyện trên phố Athens. Bị kết án tử hình vì "làm hỏng thanh niên."</p>
+        <p class="phi-quote">"Tôi chỉ biết một điều, đó là tôi không biết gì cả."</p>
+      </div>
+      <div class="phi-card">
+        <span class="phi-icon">🍃</span>
+        <div class="phi-name">Plato</div>
+        <div class="phi-dates">428 — 348 TCN</div>
+        <p class="phi-desc">Học trò Socrates, thầy của Aristotle. Sáng lập Học viện Athens. Lý thuyết về Hình thức lý tưởng vẫn còn tranh luận đến hôm nay.</p>
+        <p class="phi-quote">"Người không được giáo dục không thể cai trị — người được giáo dục không muốn cai trị."</p>
+      </div>
+      <div class="phi-card">
+        <span class="phi-icon">🔬</span>
+        <div class="phi-name">Aristotle</div>
+        <div class="phi-dates">384 — 322 TCN</div>
+        <p class="phi-desc">Thầy giáo của Alexander Đại Đế. Viết về mọi thứ từ logic, sinh học, vật lý đến thơ ca. Người đầu tiên phân loại kiến thức một cách hệ thống.</p>
+        <p class="phi-quote">"Chúng ta là những gì chúng ta liên tục làm. Vậy xuất sắc không phải là hành động mà là thói quen."</p>
+      </div>
+      <div class="phi-card">
+        <span class="phi-icon">⚡</span>
+        <div class="phi-name">Heraclitus</div>
+        <div class="phi-dates">535 — 475 TCN</div>
+        <p class="phi-desc">Triết gia bí ẩn của Ephesus. Tin rằng lửa là nguyên tố căn bản của vũ trụ. Tiên phong tư tưởng về sự thay đổi vĩnh cửu.</p>
+        <p class="phi-quote">"Không ai tắm cùng một dòng sông hai lần, vì đó không còn là cùng một dòng sông, và người đó cũng không còn là cùng một người."</p>
+      </div>
+      <div class="phi-card">
+        <span class="phi-icon">📐</span>
+        <div class="phi-name">Pythagoras</div>
+        <div class="phi-dates">570 — 495 TCN</div>
+        <p class="phi-desc">Nhà toán học — triết gia huyền bí. Định lý Pythagoras là nền tảng của hình học. Tin rằng vũ trụ được xây dựng từ các con số.</p>
+        <p class="phi-quote">"Số học là trí tuệ thần thánh nhất trong mọi khoa học."</p>
+      </div>
+      <div class="phi-card">
+        <span class="phi-icon">🛢️</span>
+        <div class="phi-name">Diogenes</div>
+        <div class="phi-dates">412 — 323 TCN</div>
+        <p class="phi-desc">Triết gia sống trong thùng gỗ. Khi Alexander Đại Đế hỏi "Ta có thể làm gì cho ngươi?", ông trả lời: "Đứng tránh sang một bên, ngươi đang che nắng tao."</p>
+        <p class="phi-quote">"Con người đã làm phức tạp mọi thứ đơn giản của tự nhiên — thiên nhiên vẫn còn giản dị."</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="sep"></div>
+
+  <!-- GODS PANTHEON -->
+  <div class="gods-bg">
+    <div class="gods-inner">
+      <span class="s-label reveal" style="text-align:center;display:block">⚡ Thần Thoại Hy Lạp · Greek Mythology · Μυθολογία</span>
+      <h2 class="s-title reveal" style="text-align:center">12 Vị Thần <span>Đỉnh Olympus</span></h2>
+      <p class="s-body reveal" style="text-align:center;max-width:600px;margin:0 auto">Trên đỉnh núi Olympus cao nhất Hy Lạp, 12 vị thần bất tử cai quản vũ trụ, con người và số phận. Mỗi vị mang sức mạnh riêng biệt — và cả điểm yếu rất người.</p>
+      <div class="gods-grid">
+        <div class="god-card"><span class="god-emoji">⚡</span><span class="god-name">Zeus</span><span class="god-domain">Vua của các thần · Sấm sét</span></div>
+        <div class="god-card"><span class="god-emoji">🌊</span><span class="god-name">Poseidon</span><span class="god-domain">Thần biển · Động đất</span></div>
+        <div class="god-card"><span class="god-emoji">💀</span><span class="god-name">Hades</span><span class="god-domain">Thần cõi chết · Âm phủ</span></div>
+        <div class="god-card"><span class="god-emoji">🦅</span><span class="god-name">Apollo</span><span class="god-domain">Thần mặt trời · Âm nhạc · Tiên tri</span></div>
+        <div class="god-card"><span class="god-emoji">🌙</span><span class="god-name">Artemis</span><span class="god-domain">Thần mặt trăng · Săn bắn</span></div>
+        <div class="god-card"><span class="god-emoji">🦉</span><span class="god-name">Athena</span><span class="god-domain">Thần trí tuệ · Chiến tranh · Nghề thủ công</span></div>
+        <div class="god-card"><span class="god-emoji">❤️</span><span class="god-name">Aphrodite</span><span class="god-domain">Thần tình yêu · Sắc đẹp</span></div>
+        <div class="god-card"><span class="god-emoji">🪖</span><span class="god-name">Ares</span><span class="god-domain">Thần chiến tranh · Bạo lực</span></div>
+        <div class="god-card"><span class="god-emoji">🔥</span><span class="god-name">Hephaestus</span><span class="god-domain">Thần thợ rèn · Lửa</span></div>
+        <div class="god-card"><span class="god-emoji">🍇</span><span class="god-name">Dionysus</span><span class="god-domain">Thần rượu nho · Lễ hội</span></div>
+        <div class="god-card"><span class="god-emoji">👑</span><span class="god-name">Hera</span><span class="god-domain">Hoàng hậu các thần · Hôn nhân</span></div>
+        <div class="god-card"><span class="god-emoji">🌿</span><span class="god-name">Demeter</span><span class="god-domain">Thần nông nghiệp · Mùa màng</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meander-b"></div>
+  <div class="sep" style="margin:0"></div>
+
+  <!-- GREAT QUOTE -->
+  <div class="quote-strip">
+    <p class="big-quote">"Người duy nhất thực sự tự do là người biết cách sống cùng triết học. Vì triết học đã dạy ta cách chịu đựng sự nghèo khổ, chịu đựng sự giàu sang, chịu đựng sự sống và cả cái chết — đó là bậc thầy cao nhất của nhân loại."</p>
+    <span class="big-quote-attr">— EPICURUS · Triết Gia Hy Lạp · 341 TCN</span>
+  </div>
+
+  <!-- LEGACY -->
+  <section class="section" style="max-width:1100px;padding-top:6rem">
+    <span class="s-label reveal">🏛 Di Sản · Legacy · Κληρονομιά</span>
+    <h2 class="s-title reveal">Những Gì Hy Lạp<br><span>Trao Cho Nhân Loại</span></h2>
+    <div class="two-col" style="margin-top:3rem">
+      <div>
+        <ul class="legacy-list">
+          <li><span class="legacy-icon">🏛️</span><div class="legacy-text"><strong>Dân Chủ · Democracy</strong><span>Athens năm 508 TCN — Cleisthenes tạo ra hệ thống dân chủ đầu tiên, mọi công dân có quyền bỏ phiếu. Nền tảng của mọi chính phủ hiện đại.</span></div></li>
+          <li><span class="legacy-icon">⚖️</span><div class="legacy-text"><strong>Hệ Thống Luật Pháp</strong><span>Luật thành văn đầu tiên của Draco (621 TCN) và Solon — đặt nền móng cho nhà nước pháp quyền ngày nay.</span></div></li>
+          <li><span class="legacy-icon">🔭</span><div class="legacy-text"><strong>Khoa Học & Toán Học</strong><span>Euclid viết "Các Yếu Tố" — sách giáo khoa toán học dùng 2000 năm. Archimedes, Thales, Hipparchus thay đổi cách nhân loại hiểu thế giới.</span></div></li>
+          <li><span class="legacy-icon">🎭</span><div class="legacy-text"><strong>Sân Khấu & Kịch Nghệ</strong><span>Bi kịch và hài kịch ra đời ở Athens — Aeschylus, Sophocles, Euripides. Mọi bộ phim, vở kịch hiện đại đều thừa kế DNA Hy Lạp.</span></div></li>
+          <li><span class="legacy-icon">🏥</span><div class="legacy-text"><strong>Y Học Hiện Đại</strong><span>Hippocrates — cha đẻ y học. Lời thề Hippocrates vẫn được bác sĩ tuyên thệ cho đến ngày nay.</span></div></li>
+          <li><span class="legacy-icon">📖</span><div class="legacy-text"><strong>Văn Học Sử Thi</strong><span>Homer với Iliad và Odyssey — hai tác phẩm định hình văn học phương Tây suốt 28 thế kỷ.</span></div></li>
+        </ul>
+      </div>
+      <div>
+        <div class="art-block reveal">
+          <h3 style="font-family:'Cormorant SC',serif;font-size:1.6rem;color:var(--gold-bright);margin-bottom:1.5rem">Kiến Trúc Hy Lạp</h3>
+          <p style="font-size:1rem;line-height:1.85;color:var(--marble-cream);opacity:.8;margin-bottom:1.5rem">Ba phong cách kiến trúc bất hủ của Hy Lạp — Doric, Ionic và Corinthian — hiện diện trong mọi tòa nhà quốc hội, bảo tàng, ngân hàng khắp thế giới.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.8rem;margin-top:1.5rem">
+            <div style="text-align:center;padding:1rem;border:1px solid rgba(184,151,60,0.2);background:rgba(184,151,60,0.04)">
+              <div style="font-size:2rem">🏛️</div>
+              <div style="font-family:'Cormorant SC',serif;font-size:0.8rem;color:var(--gold);letter-spacing:.2em;margin-top:.4rem">DORIC</div>
+              <div style="font-size:0.75rem;color:var(--marble-vein);margin-top:.3rem;font-style:italic">Đơn giản · Mạnh mẽ</div>
+            </div>
+            <div style="text-align:center;padding:1rem;border:1px solid rgba(184,151,60,0.2);background:rgba(184,151,60,0.04)">
+              <div style="font-size:2rem">🏺</div>
+              <div style="font-family:'Cormorant SC',serif;font-size:0.8rem;color:var(--gold);letter-spacing:.2em;margin-top:.4rem">IONIC</div>
+              <div style="font-size:0.75rem;color:var(--marble-vein);margin-top:.3rem;font-style:italic">Thanh lịch · Cuộn xoắn</div>
+            </div>
+            <div style="text-align:center;padding:1rem;border:1px solid rgba(184,151,60,0.2);background:rgba(184,151,60,0.04)">
+              <div style="font-size:2rem">🌿</div>
+              <div style="font-family:'Cormorant SC',serif;font-size:0.8rem;color:var(--gold);letter-spacing:.2em;margin-top:.4rem">CORINTHIAN</div>
+              <div style="font-size:0.75rem;color:var(--marble-vein);margin-top:.3rem;font-style:italic">Hoa lá · Phức tạp</div>
+            </div>
+          </div>
+          <div style="margin-top:1.5rem;padding:1.2rem;background:rgba(184,151,60,0.06);border-left:3px solid var(--gold)">
+            <p style="font-style:italic;font-size:0.95rem;color:var(--marble-cream);opacity:.8">Đền Parthenon (447 — 432 TCN) được coi là đỉnh cao kiến trúc nhân loại — đến nay vẫn chưa có công trình nào vượt qua về tỉ lệ hoàn hảo của nó.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sep"></div>
+
+  <!-- OLYMPIC -->
+  <div class="olympic-bg">
+    <div style="max-width:1100px;margin:0 auto;text-align:center">
+      <span class="s-label reveal" style="display:block">🏅 Thế Vận Hội · Olympics · Ολυμπιακοί Αγώνες</span>
+      <h2 class="s-title reveal" style="text-align:center">Olympia — <span>Nơi Sinh Ra</span><br>Tinh Thần Thể Thao</h2>
+      <p class="s-body reveal" style="max-width:600px;margin:0 auto 2rem">Năm 776 TCN, tại vùng đồng bằng thiêng liêng Olympia, các thành bang Hy Lạp tạm ngừng chiến tranh để cùng tranh tài thể thao dưới ánh mắt của thần Zeus. Đó là sự kiện thể thao lớn nhất mà nhân loại từng tạo ra.</p>
+      <div class="olympic-rings">
+        <div class="ring" style="border-color:#4a90d9"></div>
+        <div class="ring" style="border-color:#2c2c2c;margin-top:24px"></div>
+        <div class="ring" style="border-color:#c0392b"></div>
+        <div class="ring" style="border-color:#f0d060;margin-top:24px"></div>
+        <div class="ring" style="border-color:#27ae60"></div>
+      </div>
+      <div class="sport-grid">
+        <div class="sport-item"><span class="sport-e">🏃</span><span class="sport-n">Stadion · Chạy</span></div>
+        <div class="sport-item"><span class="sport-e">🤼</span><span class="sport-n">Pale · Vật</span></div>
+        <div class="sport-item"><span class="sport-e">🥊</span><span class="sport-n">Pygmachia · Quyền</span></div>
+        <div class="sport-item"><span class="sport-e">💪</span><span class="sport-n">Pentathlon · Ngũ môn</span></div>
+        <div class="sport-item"><span class="sport-e">🏇</span><span class="sport-n">Tethrippon · Đua xe</span></div>
+        <div class="sport-item"><span class="sport-e">🪃</span><span class="sport-n">Diskos · Đĩa bay</span></div>
+        <div class="sport-item"><span class="sport-e">🏹</span><span class="sport-n">Akontism · Phóng lao</span></div>
+        <div class="sport-item"><span class="sport-e">🤸</span><span class="sport-n">Pankration · Toàn chiến</span></div>
+      </div>
+      <p style="margin-top:2.5rem;font-style:italic;font-size:1rem;color:var(--marble-vein);max-width:500px;margin-left:auto;margin-right:auto">Phần thưởng duy nhất là vòng nguyệt quế olive — nhưng vinh quang theo người chiến thắng đến cuối đời.</p>
+    </div>
+  </div>
+
+  <div class="meander-t"></div>
+
+  <!-- CITIES -->
+  <div class="map-section">
+    <div style="max-width:1100px;margin:0 auto">
+      <span class="s-label reveal">🏙 Các Thành Bang · City-States · Πόλεις</span>
+      <h2 class="s-title reveal">Những <span>Thành Phố Huyền Thoại</span><br>Định Hình Lịch Sử</h2>
+      <div class="city-grid">
+        <div class="city-card">
+          <span class="city-name">Athens · Αθήνα</span>
+          <span class="city-greek">Trái Tim Trí Tuệ Hy Lạp</span>
+          <p class="city-desc">Quê hương của dân chủ, triết học và nghệ thuật. Dưới thời Pericles (thế kỷ 5 TCN), Athens đạt đỉnh cao văn minh — xây dựng Parthenon, nuôi dưỡng Socrates và Plato.</p>
+        </div>
+        <div class="city-card">
+          <span class="city-name">Sparta · Σπάρτη</span>
+          <span class="city-greek">Thành Phố Chiến Binh Huyền Thoại</span>
+          <p class="city-desc">Nơi sinh ra những chiến binh vĩ đại nhất lịch sử. Trận Thermopylae — 300 người Sparta chống lại cả triệu quân Ba Tư. "Molon Labe" — Hãy đến mà lấy.</p>
+        </div>
+        <div class="city-card">
+          <span class="city-name">Corinth · Κόρινθος</span>
+          <span class="city-greek">Trung Tâm Thương Mại & Nghệ Thuật</span>
+          <p class="city-desc">Thành phố giàu có nhất Hy Lạp cổ đại, cầu nối thương mại giữa Đông và Tây. Nổi tiếng về gốm sứ, đồ đồng và phong cách kiến trúc Corinthian.</p>
+        </div>
+        <div class="city-card">
+          <span class="city-name">Olympia · Ολυμπία</span>
+          <span class="city-greek">Thánh Địa Của Các Thần</span>
+          <p class="city-desc">Nơi tổ chức Thế Vận Hội 4 năm một lần suốt 1100 năm. Đền thờ Zeus tại đây từng chứa tượng Zeus bằng vàng ngà — một trong 7 kỳ quan thế giới cổ đại.</p>
+        </div>
+        <div class="city-card">
+          <span class="city-name">Delphi · Δελφοί</span>
+          <span class="city-greek">Rốn Của Thế Giới · Nơi Tiên Tri</span>
+          <p class="city-desc">"Hãy biết mình" — khắc trên cổng đền thờ Apollo tại Delphi. Đây là nơi các vua chúa khắp thế giới đến hỏi lời tiên tri của Oracle trước mọi quyết định lớn.</p>
+        </div>
+        <div class="city-card">
+          <span class="city-name">Alexandria · Αλεξάνδρεια</span>
+          <span class="city-greek">Thư Viện Vĩ Đại — Di Sản Hy Lạp</span>
+          <p class="city-desc">Alexander Đại Đế lập thành phố mang tên mình tại Ai Cập. Thư viện Alexandria — lớn nhất thế giới cổ đại — lưu giữ 700,000 cuộn sách, kho tàng tri thức nhân loại.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALPHABET -->
+  <section class="alphabet-section">
+    <span class="s-label reveal">🔤 Chữ Viết · Alphabet · Αλφάβητο</span>
+    <h2 class="s-title reveal">Bảng Chữ Cái <span>Thay Đổi Thế Giới</span></h2>
+    <p class="s-body reveal" style="max-width:680px">Bảng chữ cái Hy Lạp — nguồn gốc của chữ Latin, Cyrillic và hàng chục hệ chữ viết khác. Mọi chữ cái bạn đang đọc đều bắt nguồn từ đây. 24 ký tự — ảnh hưởng không giới hạn.</p>
+    <div class="greek-letters">
+      <div class="letter-chip"><span class="lc-greek">Α</span><span class="lc-name">Alpha</span></div>
+      <div class="letter-chip"><span class="lc-greek">Β</span><span class="lc-name">Beta</span></div>
+      <div class="letter-chip"><span class="lc-greek">Γ</span><span class="lc-name">Gamma</span></div>
+      <div class="letter-chip"><span class="lc-greek">Δ</span><span class="lc-name">Delta</span></div>
+      <div class="letter-chip"><span class="lc-greek">Ε</span><span class="lc-name">Epsilon</span></div>
+      <div class="letter-chip"><span class="lc-greek">Ζ</span><span class="lc-name">Zeta</span></div>
+      <div class="letter-chip"><span class="lc-greek">Η</span><span class="lc-name">Eta</span></div>
+      <div class="letter-chip"><span class="lc-greek">Θ</span><span class="lc-name">Theta</span></div>
+      <div class="letter-chip"><span class="lc-greek">Ι</span><span class="lc-name">Iota</span></div>
+      <div class="letter-chip"><span class="lc-greek">Κ</span><span class="lc-name">Kappa</span></div>
+      <div class="letter-chip"><span class="lc-greek">Λ</span><span class="lc-name">Lambda</span></div>
+      <div class="letter-chip"><span class="lc-greek">Μ</span><span class="lc-name">Mu</span></div>
+      <div class="letter-chip"><span class="lc-greek">Ν</span><span class="lc-name">Nu</span></div>
+      <div class="letter-chip"><span class="lc-greek">Ξ</span><span class="lc-name">Xi</span></div>
+      <div class="letter-chip"><span class="lc-greek">Ο</span><span class="lc-name">Omicron</span></div>
+      <div class="letter-chip"><span class="lc-greek">Π</span><span class="lc-name">Pi</span></div>
+      <div class="letter-chip"><span class="lc-greek">Ρ</span><span class="lc-name">Rho</span></div>
+      <div class="letter-chip"><span class="lc-greek">Σ</span><span class="lc-name">Sigma</span></div>
+      <div class="letter-chip"><span class="lc-greek">Τ</span><span class="lc-name">Tau</span></div>
+      <div class="letter-chip"><span class="lc-greek">Υ</span><span class="lc-name">Upsilon</span></div>
+      <div class="letter-chip"><span class="lc-greek">Φ</span><span class="lc-name">Phi</span></div>
+      <div class="letter-chip"><span class="lc-greek">Χ</span><span class="lc-name">Chi</span></div>
+      <div class="letter-chip"><span class="lc-greek">Ψ</span><span class="lc-name">Psi</span></div>
+      <div class="letter-chip"><span class="lc-greek">Ω</span><span class="lc-name">Omega</span></div>
+    </div>
+  </section>
+
+  <div class="sep"></div>
+  <div class="meander-b"></div>
+
+  <!-- OUTRO -->
+  <section class="outro">
+    <div class="outro-owl reveal">🦉</div>
+    <h2 class="outro-title">Hy Lạp — Vĩnh Cửu</h2>
+    <p class="outro-greek-title">Ἑλλάς · Đất Nước Của Các Thần Và Triết Nhân</p>
+    <div class="outro-divider">
+      <div class="od-bar"></div>
+      <span style="font-family:'Philosopher',serif;font-size:2rem;color:var(--gold)">Ω</span>
+      <div class="od-bar r"></div>
+    </div>
+    <p class="outro-body">
+      Hơn 2,500 năm đã trôi qua kể từ khi Socrates uống chén độc dược tại Athens. Nhưng triết học của ông vẫn sống. Những cây cột Doric vẫn đứng vững. Những vở bi kịch của Sophocles vẫn được diễn. Ngọn lửa Olympic vẫn cháy mỗi bốn năm.
+      <br><br>
+      Hy Lạp không chỉ là một quốc gia — Hy Lạp là <em>ký ức của nhân loại</em>, là nơi mà con người lần đầu tiên dám hỏi: "Tại sao?" và dám tìm câu trả lời.
+    </p>
+    <div class="outro-seal">
+      <div class="seal-line"></div>
+      <div class="seal-text">⚡ Γνῶθι σεαυτόν · Hãy Biết Mình · Know Thyself ⚡</div>
+      <div class="seal-line"></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// ── CURSOR ──
+const cur = document.getElementById('cur');
+const curR = document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cur.style.left=mx+'px'; cur.style.top=my+'px'; });
+(function animRing(){
+  rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
+  curR.style.left=rx+'px'; curR.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+})();
+
+// ── STARS ──
+const sf = document.getElementById('starfield');
+for(let i=0;i<120;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  const sz=Math.random()*2+0.5;
+  s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-duration:${Math.random()*4+2}s;animation-delay:${Math.random()*5}s`;
+  sf.appendChild(s);
+}
+
+// ── INTRO ──
+const intro = document.getElementById('intro');
+const mainC = document.getElementById('mainContent');
+const skip  = document.getElementById('skip');
+
+function closeIntro(){
+  intro.classList.add('intro-open');
+  setTimeout(()=>{ intro.style.display='none'; mainC.classList.add('revealed'); },1400);
+}
+
+setTimeout(closeIntro, 5200);
+skip.addEventListener('click', closeIntro);
+mainC.classList.add('revealed'); // fallback
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const el = entry.target;
+      if(el.classList.contains('phi-card')||el.classList.contains('god-card')||
+         el.classList.contains('sport-item')||el.classList.contains('city-card')||
+         el.classList.contains('legacy-list')||el.classList.contains('letter-chip')){
+        // handled in group below
+      }
+      el.classList.add('vis');
+      observer.unobserve(el);
+    }
+  });
+},{threshold:0.12});
+
+// Group stagger
+function staggerObserve(selector, delay=100){
+  document.querySelectorAll(selector).forEach((el, i)=>{
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          setTimeout(()=>entry.target.classList.add('vis'), i*delay);
+          obs.unobserve(entry.target);
+        }
+      });
+    },{threshold:0.1});
+    obs.observe(el);
+  });
+}
+
+staggerObserve('.phi-card', 120);
+staggerObserve('.god-card', 60);
+staggerObserve('.sport-item', 80);
+staggerObserve('.city-card', 100);
+staggerObserve('.letter-chip', 40);
+staggerObserve('.legacy-list li', 100);
+
+document.querySelectorAll('.reveal,.big-quote,.big-quote-attr,.outro-owl,.outro-title,.outro-greek-title,.outro-divider,.outro-body,.outro-seal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
